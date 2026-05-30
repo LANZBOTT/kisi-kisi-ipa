@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soal Ujian Bab 3 - 30 Soal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&display=swap');
+
+  :root {
+    --ink: #1a1208;
+    --cream: #fdf6e3;
+    --gold: #c8860a;
+    --gold-light: #f0c040;
+    --red: #b5271f;
+    --teal: #1a6b6b;
+    --teal-light: #e8f5f5;
+    --rule: #c8860a44;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 0 0 60px;
+  }
+
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    text-align: center;
+    padding: 40px 24px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(200,134,10,.08) 8px, rgba(200,134,10,.08) 9px);
+  }
+  .header-label { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 12px; }
+  header h1 { font-family: 'Playfair Display', serif; font-size: clamp(22px, 5vw, 38px); font-weight: 900; line-height: 1.2; position: relative; }
+  header h1 span { color: var(--gold-light); }
+  .header-sub { margin-top: 10px; font-size: 13px; color: #c8b89a; letter-spacing: 1px; }
+  .gold-rule { width: 60px; height: 3px; background: var(--gold-light); margin: 18px auto 0; border-radius: 2px; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+  .section-head { display: flex; align-items: center; gap: 14px; margin: 40px 0 20px; }
+  .section-badge { color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 6px 14px; border-radius: 2px; white-space: nowrap; }
+  .section-line { flex: 1; height: 1px; background: var(--rule); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; }
+
+  .info-box { background: #fff8e8; border: 1px solid var(--gold); border-radius: 4px; padding: 14px 18px; margin-bottom: 20px; font-size: 13.5px; }
+  .info-box strong { color: var(--gold); }
+
+  /* KISI TABLE */
+  .kisi-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 14px; }
+  .kisi-table th { background: var(--ink); color: var(--gold-light); font-weight: 600; padding: 10px 14px; text-align: left; font-size: 13px; }
+  .kisi-table td { padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .kisi-table tr:nth-child(even) td { background: rgba(200,134,10,.05); }
+
+  /* QUESTION */
+  .q-block { background: #fff; border: 1px solid #e8dfc8; border-radius: 4px; padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  .q-block.pg { border-left: 4px solid var(--gold); }
+  .q-block.esay { border-left: 4px solid var(--red); }
+  .q-num { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .q-block.pg .q-num { color: var(--gold); }
+  .q-block.esay .q-num { color: var(--red); }
+  .q-text { font-size: 15px; margin-bottom: 10px; }
+
+  .options { list-style: none; }
+  .options li { padding: 3px 0; font-size: 14px; }
+  .options li.correct { color: var(--teal); font-weight: 600; }
+  .options li.correct::before { content: '✓ '; }
+
+  .answer-box { margin-top: 12px; background: var(--teal-light); border: 1px solid #a8d8d8; border-radius: 3px; padding: 12px 16px; font-size: 14px; }
+  .answer-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+  .hidden { display: none; }
+
+  .toggle-btn { background: none; border: 1px solid; font-family: 'Source Serif 4', serif; font-size: 12px; letter-spacing: 1px; padding: 5px 14px; border-radius: 20px; cursor: pointer; margin-top: 8px; transition: all .2s; }
+  .pg-btn { border-color: var(--gold); color: var(--gold); }
+  .pg-btn:hover { background: var(--gold); color: #fff; }
+  .ur-btn { border-color: var(--red); color: var(--red); }
+  .ur-btn:hover { background: var(--red); color: #fff; }
+
+  footer { text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 12px; color: #999; letter-spacing: 1px; }
+
+  table.inner { width:100%; border-collapse:collapse; font-size:13px; margin-top:6px; }
+  table.inner th { background:#1a6b6b; color:#fff; padding:6px 10px; text-align:left; }
+  table.inner td { padding:6px 10px; border-bottom: 1px solid #cee; }
+  table.inner tr:nth-child(even) td { background:#e8f5f5; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">IPA Terpadu · SMP/MTs Kelas VII · Bab 3</div>
+  <h1>SOAL UJIAN<br><span>Unsur, Senyawa &amp; Campuran</span></h1>
+  <div class="header-sub">25 Pilihan Ganda + 5 Esai — Lengkap dengan Kisi-Kisi &amp; Kunci Jawaban</div>
+  <div class="gold-rule"></div>
+</header>
+
+<div class="container">
+
+<!-- ══════ KISI-KISI ══════ -->
+<div class="section-head">
+  <span class="section-badge" style="background:var(--ink)">Kisi-Kisi</span>
+  <div class="section-line"></div>
+</div>
+<p class="section-title" style="margin-bottom:14px">Kisi-Kisi Soal Ujian Bab 3</p>
+<div class="info-box"><strong>Kompetensi Dasar:</strong> Menjelaskan nama unsur dan rumus kimia sederhana; membandingkan sifat-sifat unsur, senyawa, dan campuran.</div>
+
+<table class="kisi-table">
+  <thead><tr><th>No</th><th>Materi Pokok</th><th>Indikator</th><th>Bentuk Soal</th><th>No. Soal</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Pengertian Unsur</td><td>Mendefinisikan unsur dan memberi contoh</td><td>PG &amp; Esai</td><td>PG 1,2 | E 1</td></tr>
+    <tr><td>2</td><td>Lambang Unsur</td><td>Menerapkan aturan penulisan lambang Berzelius; mengidentifikasi lambang unsur logam, nonlogam, buatan</td><td>PG &amp; Esai</td><td>PG 3–8 | E 2</td></tr>
+    <tr><td>3</td><td>Rumus Kimia</td><td>Membedakan rumus kimia unsur &amp; senyawa; menyebutkan jumlah atom</td><td>PG</td><td>PG 9–13</td></tr>
+    <tr><td>4</td><td>Sifat Unsur</td><td>Membedakan logam, nonlogam, metaloid</td><td>PG &amp; Esai</td><td>PG 14–16 | E 3</td></tr>
+    <tr><td>5</td><td>Senyawa</td><td>Menjelaskan pengertian &amp; sifat senyawa; memberi contoh</td><td>PG</td><td>PG 17–19</td></tr>
+    <tr><td>6</td><td>Campuran</td><td>Membedakan homogen &amp; heterogen; menghitung kadar zat</td><td>PG &amp; Esai</td><td>PG 20–23 | E 4</td></tr>
+    <tr><td>7</td><td>Perbedaan Senyawa &amp; Campuran</td><td>Membandingkan dari segi penyusun, sifat, proses, perbandingan</td><td>PG &amp; Esai</td><td>PG 24–25 | E 5</td></tr>
+  </tbody>
+</table>
+
+<!-- ══════ PILIHAN GANDA ══════ -->
+<div class="section-head" style="margin-top:50px">
+  <span class="section-badge" style="background:var(--gold);color:var(--ink)">Bagian I</span>
+  <div class="section-line"></div>
+</div>
+<p class="section-title" style="margin-bottom:6px">Pilihan Ganda <span style="font-size:14px;font-weight:400;color:#888">(25 soal)</span></p>
+<p style="font-size:13px;color:#666;margin-bottom:22px">Pilihlah satu jawaban yang paling tepat.</p>
+
+<!-- PG 1 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 1</div>
+  <div class="q-text">Zat tunggal yang tidak dapat diuraikan lagi menjadi zat-zat lain yang lebih sederhana dengan reaksi kimia biasa disebut…</div>
+  <ul class="options">
+    <li>a. Senyawa</li>
+    <li class="correct">b. Unsur</li>
+    <li>c. Campuran</li>
+    <li>d. Larutan</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>B. Unsur</strong> — Unsur adalah zat tunggal yang tidak dapat diuraikan lagi dengan reaksi kimia biasa. Contoh: H, O, C, Fe.</div>
+</div>
+
+<!-- PG 2 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 2</div>
+  <div class="q-text">Air dapat diuraikan menjadi gas hidrogen dan gas oksigen. Pernyataan yang benar tentang air adalah…</div>
+  <ul class="options">
+    <li>a. Air adalah unsur karena terdiri dari satu jenis zat</li>
+    <li class="correct">b. Air adalah senyawa karena tersusun dari dua unsur yang bergabung secara kimia</li>
+    <li>c. Air adalah campuran karena terdiri dari dua zat berbeda</li>
+    <li>d. Air adalah unsur nonlogam</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>B.</strong> Air (H₂O) tersusun dari unsur H dan O yang bergabung melalui reaksi kimia dengan perbandingan tetap, sehingga tergolong senyawa.</div>
+</div>
+
+<!-- PG 3 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 3</div>
+  <div class="q-text">Sistem penulisan lambang unsur yang digunakan secara internasional saat ini diusulkan oleh…</div>
+  <ul class="options">
+    <li>a. John Dalton</li>
+    <li>b. Aristoteles</li>
+    <li class="correct">c. Jons Jacob Berzelius</li>
+    <li>d. Antoine Lavoisier</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>C. Jons Jacob Berzelius</strong> — Pada tahun 1813 Berzelius mengusulkan lambang unsur berupa huruf pertama (kapital) + huruf kecil jika diperlukan.</div>
+</div>
+
+<!-- PG 4 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 4</div>
+  <div class="q-text">Lambang unsur menurut John Dalton berupa…</div>
+  <ul class="options">
+    <li>a. Huruf pertama nama unsur</li>
+    <li class="correct">b. Gambar lingkaran dengan tanda tertentu</li>
+    <li>c. Gambar alat atau benda</li>
+    <li>d. Angka nomor atom unsur</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>B.</strong> Dalton menggunakan lambang berupa lingkaran dengan tanda tertentu di dalamnya, namun kurang praktis untuk senyawa majemuk.</div>
+</div>
+
+<!-- PG 5 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 5</div>
+  <div class="q-text">Lambang unsur Kalsium (Calcium) yang benar adalah…</div>
+  <ul class="options">
+    <li>a. K</li>
+    <li class="correct">b. Ca</li>
+    <li>c. Cl</li>
+    <li>d. C</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>B. Ca</strong> — Huruf C sudah dipakai Karbon, maka Kalsium ditulis Ca. K = Kalium, Cl = Klor.</div>
+</div>
+
+<!-- PG 6 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 6</div>
+  <div class="q-text">Lambang unsur Timbal adalah…</div>
+  <ul class="options">
+    <li>a. Ti</li>
+    <li>b. Sn</li>
+    <li class="correct">c. Pb</li>
+    <li>d. Zn</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>C. Pb</strong> — Dari nama Latin <em>Plumbum</em>. Sn = Timah (Stannum), Zn = Seng.</div>
+</div>
+
+<!-- PG 7 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 7</div>
+  <div class="q-text">Perak memiliki lambang unsur…</div>
+  <ul class="options">
+    <li>a. Pe</li>
+    <li class="correct">b. Ag</li>
+    <li>c. Ar</li>
+    <li>d. Au</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>B. Ag</strong> — Dari nama Latin <em>Argentum</em>. Au = Emas (Aurum).</div>
+</div>
+
+<!-- PG 8 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 8</div>
+  <div class="q-text">Di antara lambang-lambang berikut, yang termasuk unsur buatan/sintetik adalah…</div>
+  <ul class="options">
+    <li>a. Fe</li>
+    <li>b. Au</li>
+    <li class="correct">c. Np (Neptunium)</li>
+    <li>d. Cu</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>C. Np (Neptunium)</strong> — Neptunium tergolong unsur buatan/sintetik. Fe (Besi), Au (Emas), Cu (Tembaga) adalah unsur alam.</div>
+</div>
+
+<!-- PG 9 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 9</div>
+  <div class="q-text">Rumus O₂ menyatakan…</div>
+  <ul class="options">
+    <li>a. 2 atom oksigen yang terpisah</li>
+    <li class="correct">b. 1 molekul gas oksigen yang mengandung 2 atom oksigen terikat</li>
+    <li>c. 2 molekul oksigen</li>
+    <li>d. 1 atom oksigen bermuatan 2</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>B.</strong> O₂ = 1 molekul gas oksigen berisi 2 atom O yang terikat. "2O" = 2 atom oksigen terpisah (berbeda maknanya).</div>
+</div>
+
+<!-- PG 10 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 10</div>
+  <div class="q-text">P₄ berarti…</div>
+  <ul class="options">
+    <li>a. 4 molekul fosfor</li>
+    <li class="correct">b. 1 molekul fosfor yang mengandung 4 atom fosfor</li>
+    <li>c. 4 atom fosfor yang terpisah</li>
+    <li>d. Fosfor dengan nomor atom 4</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>B.</strong> P₄ = 1 molekul fosfor dengan 4 atom P yang terikat secara kimia.</div>
+</div>
+
+<!-- PG 11 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 11</div>
+  <div class="q-text">Dalam 1 molekul gula (C₁₂H₂₂O₁₁), jumlah atom karbon adalah…</div>
+  <ul class="options">
+    <li class="correct">a. 12</li>
+    <li>b. 22</li>
+    <li>c. 11</li>
+    <li>d. 45</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>A. 12</strong> — C₁₂H₂₂O₁₁: 12 atom Karbon, 22 atom Hidrogen, 11 atom Oksigen.</div>
+</div>
+
+<!-- PG 12 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 12</div>
+  <div class="q-text">Dalam 1 molekul CO₂ terdapat…</div>
+  <ul class="options">
+    <li>a. 1 atom karbon dan 1 atom oksigen</li>
+    <li class="correct">b. 1 atom karbon dan 2 atom oksigen</li>
+    <li>c. 2 atom karbon dan 1 atom oksigen</li>
+    <li>d. 2 atom karbon dan 2 atom oksigen</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>B.</strong> CO₂ = 1 atom C + 2 atom O. Angka subskrip menunjukkan jumlah atom unsur tersebut.</div>
+</div>
+
+<!-- PG 13 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 13</div>
+  <div class="q-text">Pernyataan yang benar tentang rumus kimia H₂O adalah…</div>
+  <ul class="options">
+    <li>a. Terdiri dari 2 atom hidrogen yang terpisah</li>
+    <li>b. Terdiri dari 1 molekul hidrogen dan 1 molekul oksigen</li>
+    <li class="correct">c. 1 molekul air yang mengandung 2 atom H dan 1 atom O</li>
+    <li>d. Terdiri dari 3 atom yang sejenis</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>C.</strong> H₂O = 1 molekul air, berisi 2 atom Hidrogen dan 1 atom Oksigen yang terikat secara kimia.</div>
+</div>
+
+<!-- PG 14 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 14</div>
+  <div class="q-text">Di antara unsur berikut yang tergolong metaloid adalah…</div>
+  <ul class="options">
+    <li>a. Besi (Fe)</li>
+    <li>b. Nitrogen (N)</li>
+    <li class="correct">c. Silikon (Si)</li>
+    <li>d. Oksigen (O)</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>C. Silikon (Si)</strong> — Silikon dan Germanium adalah contoh metaloid. Besi = logam; N dan O = nonlogam.</div>
+</div>
+
+<!-- PG 15 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 15</div>
+  <div class="q-text">Sifat yang TIDAK dimiliki oleh unsur logam adalah…</div>
+  <ul class="options">
+    <li>a. Dapat menghantarkan arus listrik</li>
+    <li>b. Dapat ditempa menjadi tipis</li>
+    <li class="correct">c. Bersifat rapuh dan tidak mengkilap</li>
+    <li>d. Dapat dibuat menjadi kawat</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>C.</strong> Rapuh dan tidak mengkilap adalah sifat nonlogam. Logam bersifat mengkilap, dapat ditempa, dan menghantarkan listrik.</div>
+</div>
+
+<!-- PG 16 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 16</div>
+  <div class="q-text">Unsur yang berwujud cair pada suhu kamar adalah…</div>
+  <ul class="options">
+    <li>a. Besi (Fe)</li>
+    <li>b. Oksigen (O)</li>
+    <li class="correct">c. Raksa (Hg)</li>
+    <li>d. Belerang (S)</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>C. Raksa (Hg)</strong> — Raksa adalah satu-satunya unsur logam yang berwujud cair pada suhu kamar. Fe dan S berwujud padat; O berwujud gas.</div>
+</div>
+
+<!-- PG 17 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 17</div>
+  <div class="q-text">Senyawa terbentuk dari unsur-unsur melalui…</div>
+  <ul class="options">
+    <li>a. Perubahan fisika</li>
+    <li>b. Pencampuran biasa</li>
+    <li class="correct">c. Reaksi kimia dengan perbandingan tetap</li>
+    <li>d. Pemanasan sederhana</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>C.</strong> Senyawa terbentuk dari unsur-unsur yang bergabung melalui reaksi kimia dengan perbandingan massa yang tetap dan tertentu.</div>
+</div>
+
+<!-- PG 18 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 18</div>
+  <div class="q-text">Perbandingan massa unsur penyusun air (H₂O) adalah Hidrogen : Oksigen = …</div>
+  <ul class="options">
+    <li>a. 1 : 4</li>
+    <li class="correct">b. 1 : 8</li>
+    <li>c. 2 : 8</li>
+    <li>d. 2 : 16</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>B. 1 : 8</strong> — Dalam senyawa H₂O, perbandingan massa H : O = 1 : 8 (tetap dan tertentu).</div>
+</div>
+
+<!-- PG 19 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 19</div>
+  <div class="q-text">Rumus kimia garam dapur (Natrium Klorida) adalah…</div>
+  <ul class="options">
+    <li>a. KCl</li>
+    <li>b. NaOH</li>
+    <li class="correct">c. NaCl</li>
+    <li>d. HCl</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>C. NaCl</strong> — Na = Natrium, Cl = Klor. KCl = Kalium klorida, NaOH = Natrium hidroksida, HCl = Asam klorida.</div>
+</div>
+
+<!-- PG 20 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 20</div>
+  <div class="q-text">Campuran yang setiap bagiannya memiliki susunan yang sama dan tampak jernih disebut…</div>
+  <ul class="options">
+    <li>a. Campuran heterogen</li>
+    <li>b. Suspensi</li>
+    <li class="correct">c. Campuran homogen (larutan)</li>
+    <li>d. Emulsi</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>C. Campuran homogen</strong> — Campuran homogen/larutan memiliki susunan merata. Contoh: air garam, air sirup.</div>
+</div>
+
+<!-- PG 21 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 21</div>
+  <div class="q-text">Campuran pasir dan air tergolong campuran heterogen karena…</div>
+  <ul class="options">
+    <li>a. Keduanya dapat bercampur sempurna</li>
+    <li class="correct">b. Zat-zat penyusunnya tidak bercampur merata dan dapat dibedakan</li>
+    <li>c. Pasir larut dalam air</li>
+    <li>d. Memiliki satu jenis zat saja</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>B.</strong> Campuran heterogen memiliki susunan tidak merata di setiap bagiannya; komponen penyusun masih dapat dibedakan.</div>
+</div>
+
+<!-- PG 22 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 22</div>
+  <div class="q-text">Dalam larutan air sirup, yang berperan sebagai pelarut adalah…</div>
+  <ul class="options">
+    <li>a. Gula</li>
+    <li>b. Sirup</li>
+    <li class="correct">c. Air</li>
+    <li>d. Larutan itu sendiri</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>C. Air</strong> — Dalam larutan, air disebut pelarut (solvent) sedangkan gula/sirup disebut zat terlarut (solute).</div>
+</div>
+
+<!-- PG 23 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 23</div>
+  <div class="q-text">Dalam 200 ml campuran terdapat 10 ml alkohol. Kadar alkohol dalam campuran tersebut adalah…</div>
+  <ul class="options">
+    <li>a. 2%</li>
+    <li>b. 4%</li>
+    <li class="correct">c. 5%</li>
+    <li>d. 10%</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>C. 5%</strong><br>Kadar = (10/200) × 100% = <strong>5%</strong></div>
+</div>
+
+<!-- PG 24 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 24</div>
+  <div class="q-text">Perbedaan utama antara senyawa dan campuran adalah…</div>
+  <ul class="options">
+    <li>a. Senyawa dapat dilihat dengan mata, campuran tidak</li>
+    <li class="correct">b. Senyawa terbentuk melalui reaksi kimia dengan perbandingan tetap, campuran melalui perubahan fisika dengan perbandingan tidak tentu</li>
+    <li>c. Campuran tidak dapat dipisahkan, senyawa dapat dipisahkan</li>
+    <li>d. Keduanya sama saja, hanya beda nama</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>B.</strong> Senyawa terbentuk melalui reaksi kimia (perbandingan tetap, sifat berbeda dari unsur penyusun). Campuran terbentuk secara fisika (perbandingan tidak tentu, sifat asli zat masih tampak).</div>
+</div>
+
+<!-- PG 25 -->
+<div class="q-block pg">
+  <div class="q-num">Soal 25</div>
+  <div class="q-text">Di antara zat-zat berikut, yang tergolong campuran adalah…</div>
+  <ul class="options">
+    <li>a. Air (H₂O)</li>
+    <li>b. Garam dapur (NaCl)</li>
+    <li class="correct">c. Perunggu (campuran tembaga dan timah)</li>
+    <li>d. Karbon dioksida (CO₂)</li>
+  </ul>
+  <button class="toggle-btn pg-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden"><div class="answer-label">Kunci</div><strong>C. Perunggu</strong> — Perunggu adalah campuran (paduan logam) tembaga dan timah. Air, garam dapur, dan CO₂ adalah senyawa.</div>
+</div>
+
+<!-- ══════ ESAI ══════ -->
+<div class="section-head" style="margin-top:50px">
+  <span class="section-badge" style="background:var(--red)">Bagian II</span>
+  <div class="section-line"></div>
+</div>
+<p class="section-title" style="margin-bottom:6px">Soal Esai <span style="font-size:14px;font-weight:400;color:#888">(5 soal)</span></p>
+<p style="font-size:13px;color:#666;margin-bottom:22px">Jawablah dengan lengkap, jelas, dan sistematis.</p>
+
+<!-- E1 -->
+<div class="q-block esay">
+  <div class="q-num">Esai 1</div>
+  <div class="q-text">Jelaskan pengertian unsur, senyawa, dan campuran! Berikan masing-masing 3 contoh beserta lambang atau rumus kimianya!</div>
+  <button class="toggle-btn ur-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden">
+    <div class="answer-label">Kunci Jawaban</div>
+    <strong>Unsur</strong> — Zat tunggal yang tidak dapat diuraikan lagi menjadi zat-zat lain yang lebih sederhana dengan reaksi kimia biasa.<br>
+    Contoh: Besi (Fe), Oksigen (O₂), Emas (Au).<br><br>
+    <strong>Senyawa</strong> — Zat yang terbentuk dari dua unsur atau lebih yang bergabung melalui reaksi kimia dengan perbandingan massa tetap dan tertentu. Sifatnya berbeda dari unsur pembentuknya.<br>
+    Contoh: Air (H₂O), Garam dapur (NaCl), Karbon dioksida (CO₂).<br><br>
+    <strong>Campuran</strong> — Gabungan dua zat atau lebih yang bercampur secara fisika (tanpa reaksi kimia). Sifat asli zat penyusun masih tampak dan perbandingannya tidak tetap.<br>
+    Contoh: Air + pasir, teh manis, udara.
+  </div>
+</div>
+
+<!-- E2 -->
+<div class="q-block esay">
+  <div class="q-num">Esai 2</div>
+  <div class="q-text">Jelaskan aturan penulisan lambang unsur menurut Jons Jacob Berzelius! Kemudian tuliskan lambang dari 8 unsur berikut: Natrium, Kalium, Kalsium, Klor, Belerang, Fosfor, Nitrogen, Raksa.</div>
+  <button class="toggle-btn ur-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden">
+    <div class="answer-label">Kunci Jawaban</div>
+    <strong>Aturan Berzelius:</strong><br>
+    1. Ambil huruf pertama nama unsur, tulis dengan huruf kapital.<br>
+    2. Jika ada dua unsur berawalan sama, tambahkan satu huruf kecil dari nama unsur tersebut agar berbeda.<br><br>
+    <strong>Lambang unsur:</strong><br>
+    • Natrium → <strong>Na</strong> (dari nama Latin <em>Natrium</em>)<br>
+    • Kalium → <strong>K</strong> (dari nama Latin <em>Kalium</em>)<br>
+    • Kalsium → <strong>Ca</strong><br>
+    • Klor → <strong>Cl</strong><br>
+    • Belerang → <strong>S</strong> (dari <em>Sulfur</em>)<br>
+    • Fosfor → <strong>P</strong><br>
+    • Nitrogen → <strong>N</strong><br>
+    • Raksa → <strong>Hg</strong> (dari nama Latin <em>Hydrargyrum</em>)
+  </div>
+</div>
+
+<!-- E3 -->
+<div class="q-block esay">
+  <div class="q-num">Esai 3</div>
+  <div class="q-text">Jelaskan perbedaan sifat unsur logam, nonlogam, dan metaloid ditinjau dari: (a) wujud zat, (b) daya hantar listrik, (c) kekerasan, dan (d) kilap! Sertakan masing-masing 2 contoh unsurnya.</div>
+  <button class="toggle-btn ur-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden">
+    <div class="answer-label">Kunci Jawaban</div>
+    <table class="inner">
+      <tr><th>Sifat</th><th>Logam</th><th>Nonlogam</th><th>Metaloid</th></tr>
+      <tr><td>Wujud</td><td>Umumnya padat (kecuali Raksa = cair)</td><td>Padat, cair, atau gas</td><td>Padat</td></tr>
+      <tr><td>Daya hantar listrik</td><td>Konduktor (baik)</td><td>Isolator</td><td>Semikonduktor</td></tr>
+      <tr><td>Kekerasan</td><td>Keras, dapat ditempa &amp; ditarik menjadi kawat</td><td>Rapuh / lunak</td><td>Antara logam &amp; nonlogam</td></tr>
+      <tr><td>Kilap</td><td>Mengkilap</td><td>Tidak mengkilap</td><td>Kadang mengkilap</td></tr>
+    </table>
+    <div style="margin-top:8px">
+      <strong>Contoh logam:</strong> Besi (Fe), Tembaga (Cu).<br>
+      <strong>Contoh nonlogam:</strong> Karbon (C), Nitrogen (N).<br>
+      <strong>Contoh metaloid:</strong> Silikon (Si), Germanium (Ge).
+    </div>
+  </div>
+</div>
+
+<!-- E4 -->
+<div class="q-block esay">
+  <div class="q-num">Esai 4</div>
+  <div class="q-text">
+    (a) Jelaskan perbedaan campuran homogen dan campuran heterogen!<br>
+    (b) Kadar larutan garam dapur dalam 250 ml air adalah 20%. Berapa ml garam dapur yang dilarutkan?<br>
+    (c) Berikan masing-masing 2 contoh campuran homogen dan campuran heterogen!
+  </div>
+  <button class="toggle-btn ur-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden">
+    <div class="answer-label">Kunci Jawaban</div>
+    <strong>(a) Perbedaan:</strong><br>
+    <em>Campuran homogen (larutan)</em>: Zat-zat penyusun bercampur merata, setiap bagian susunannya sama, tampak jernih.<br>
+    <em>Campuran heterogen</em>: Zat-zat penyusun tidak bercampur merata, setiap bagian susunannya tidak sama, komponen dapat dibedakan.<br><br>
+    <strong>(b) Perhitungan:</strong><br>
+    Kadar = (Jumlah Zat / Jumlah Campuran) × 100%<br>
+    20% = (Jumlah garam / 250 ml) × 100%<br>
+    Jumlah garam = (20/100) × 250 ml = <strong>50 ml</strong><br><br>
+    <strong>(c) Contoh:</strong><br>
+    Homogen: air garam, larutan alkohol dalam air.<br>
+    Heterogen: campuran air dan pasir, campuran tepung dan air.
+  </div>
+</div>
+
+<!-- E5 -->
+<div class="q-block esay">
+  <div class="q-num">Esai 5</div>
+  <div class="q-text">Jelaskan perbedaan antara senyawa dan campuran ditinjau dari 4 aspek: penyusun, sifat, proses pembentukan, dan perbandingan zat! Kemudian berikan 2 contoh senyawa dan 2 contoh campuran dalam kehidupan sehari-hari beserta rumus kimia atau kegunaannya!</div>
+  <button class="toggle-btn ur-btn" onclick="toggle(this)">Lihat Jawaban</button>
+  <div class="answer-box hidden">
+    <div class="answer-label">Kunci Jawaban</div>
+    <table class="inner">
+      <tr><th>Aspek</th><th>Senyawa</th><th>Campuran</th></tr>
+      <tr><td>Penyusun</td><td>Unsur-unsur; hanya dapat dipisahkan secara kimia</td><td>Zat (unsur/senyawa); mudah dipisahkan secara fisik</td></tr>
+      <tr><td>Sifat</td><td>Berbeda dari unsur-unsur pembentuknya</td><td>Sifat asli zat penyusun masih tampak</td></tr>
+      <tr><td>Proses pembentukan</td><td>Reaksi kimia</td><td>Perubahan fisika (pencampuran biasa)</td></tr>
+      <tr><td>Perbandingan</td><td>Tetap dan tertentu</td><td>Tidak tentu</td></tr>
+    </table>
+    <div style="margin-top:10px">
+      <strong>Contoh senyawa:</strong><br>
+      1. Air (H₂O) — sebagai pelarut dan pembersih.<br>
+      2. Garam dapur (NaCl) — sebagai bumbu masakan.<br><br>
+      <strong>Contoh campuran:</strong><br>
+      1. Teh manis — campuran homogen air, teh, dan gula.<br>
+      2. Air + pasir — campuran heterogen, pasir tidak larut dalam air.
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  <div class="container">
+    IPA Terpadu SMP/MTs Kelas VII — Bab 3: Unsur, Senyawa, dan Campuran<br>
+    25 Pilihan Ganda · 5 Soal Esai · Lengkap dengan Kunci Jawaban
+  </div>
+</footer>
+
+<script>
+  function toggle(btn) {
+    const box = btn.nextElementSibling;
+    const hidden = box.classList.contains('hidden');
+    box.classList.toggle('hidden');
+    btn.textContent = hidden ? 'Sembunyikan Jawaban' : 'Lihat Jawaban';
+  }
+</script>
+</body>
+</html>
